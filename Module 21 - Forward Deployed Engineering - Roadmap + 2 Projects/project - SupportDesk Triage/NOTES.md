@@ -51,6 +51,7 @@ POST /triage "I forgot my password and the reset email never arrives"
 - **Tuning on the eval set inflates the score.** R2 is perfect because I looked at R1's failures. The held-out set, written afterwards and run once, is the number to quote.
 - **Groq's free tier is ~8k tokens/minute.** One run sat for 10 minutes with no output: `| tail` buffered everything while the client backed off on rate limits. Use `python -u` and a log file.
 - Vercel needs `project update --framework container` or it ignores `Dockerfile.vercel` (same as Module 10).
+- **`vercel link` also connected the project to the GitHub repo**, with Root Directory `.`. The next `git push` started a Preview build at the repo root and failed (`Container service must specify an entrypoint`), while production stayed up. Fix: `npx vercel@67.0.0 git disconnect --yes`. Deploys are terminal-only, like Module 10, so pushes to unrelated modules no longer rebuild this app.
 
 ## Not verified
 
