@@ -1,56 +1,83 @@
 # NOTES: RotaGuard (Module 21, FDE project 3)
 
-An agentic rostering engine. **The LLM negotiates; a solver guarantees the schedule; independent code verifies it.** The plan and why it's built this way: [CASE_STUDY.md](CASE_STUDY.md) (written in session 4).
+An agentic rostering engine. **The LLM negotiates; a solver guarantees the schedule; independent code verifies it.** The full FDE write-up, [CASE_STUDY.md](CASE_STUDY.md), arrives in session 4.
 
 | Session | Scope | Status |
 |---|---|---|
-| 1 | Engine, no LLM: model, 2 customers, CP-SAT solver, verifier, repair, conflict core, tests | ✅ done 2026-11-28 |
-| 2 | Agents: request parser, clarify (HITL), explainer, LangGraph | next |
-| 3 | Evals: LLM-only baseline vs RotaGuard, parser accuracy, ops metrics, held-out | |
+| 1 | Engine, no LLM: model, 2 customers, CP-SAT solver, verifier, repair, conflict core, tests | ✅ 2026-11-28 |
+| 2 | Agents: parser + validator, clarify (HITL), explainer, `why`, LangGraph, parser eval | ✅ 2026-11-28 |
+| 3 | Evals: LLM-only baseline vs RotaGuard, held-out parser set, ops metrics | next |
 | 4 | Product: API, console UI, Neon audit log, Vercel deploy, case study | |
 
-## Run it (session 1, no API key needed)
+## Run it
 
 ```bash
 uv sync
-uv run python test_solver.py                                   # ~35s, all engine checks
-uv run python solver.py customers/hospital                     # 25 nurses x 28 days
-uv run python solver.py customers/darkstore                    # same engine, customer #2
-uv run python solver.py customers/hospital --add customers/hospital/scenario_xmas_leave.jsonl   # impossible -> why
-uv run python solver.py customers/hospital --sick n01 2026-12-15 2026-12-17                     # repair
+uv run python test_solver.py                                   # engine, no key, ~35s
+env -u GROQ_API_KEY -u DEEPSEEK_API_KEY uv run python test_agents.py   # agents with LLM stubbed, no key, ~9s
+uv run python solver.py customers/hospital                     # engine only
+uv run python solver.py customers/hospital --sick n01 2026-12-15 2026-12-17
+
+# with the LLM (DeepSeek first: Groq's free tier is ~8k tokens/minute)
+GATEWAY_ORDER=deepseek,groq uv run python graph.py customers/hospital --add customers/hospital/scenario_xmas_leave.jsonl
+GATEWAY_ORDER=deepseek,groq uv run python evals/run_parser_eval.py
+```
+
+## How it fits together
+
+```
+WhatsApp-style messages ─► parser.py  (LLM proposes constraints, json via Module 17 gateway)
+                       ─► validate()  (CODE decides: auto-apply, or put it in front of the manager)
+                       ─► clarify     [interrupt: manager approves leave / drops unclear items]
+                       ─► solver.py   (CP-SAT) ─ feasible ─► published rota + verify report
+                                        └ infeasible ─► conflict core ─► options (CODE, ranked by disruption)
+                                                        ─► explain.py (LLM writes the why)
+                                                        ─► decide [interrupt: manager picks] ─► solve again (max 3)
+"why am I on so many nights?" ─► explain.why()  (LLM, only from facts code computed)
 ```
 
 ## The ideas, in beginner terms
 
-- **A solver, not an LLM, builds the rota.** You *describe* the rules (every shift needs ≥1 senior, 11h rest, ≤48h a week) and CP-SAT *searches* for a rota that satisfies all of them while breaking as few wishes as possible. Rostering is NP-hard, which is exactly the kind of job LLMs fake and solvers do properly.
-- **Hard vs soft.** Hard = law, safety and approved leave: never broken. Soft = wishes ("I prefer mornings"): each costs penalty points when broken (`weights` in `model.py`), and the solver minimises the total.
-- **Don't trust the solver either.** `verify.py` re-checks every rule using *different* logic (rest from absolute clock times, not the solver's shift-pair table). If I mis-model a rule in `solver.py`, the verifier disagrees.
-- **"Why is it impossible?"** Each hard rule gets an on/off switch (an *assumption literal*). When there's no solution, CP-SAT reports which switches clash. Then I remove them one at a time and keep each removal that stays impossible, so every rule left is genuinely needed. That list is what the LLM will explain to the manager in session 2.
-- **Repair, not re-plan.** When someone calls in sick, past days are frozen and every change costs 50 points, so the solver moves as few people as possible.
-- **One engine, many customers.** Nothing in the code knows about nurses. The dark store is just another folder with `rules.yaml`, `people.csv` and `requests.jsonl`.
+- **A solver, not an LLM, builds the rota.** You describe the rules; CP-SAT searches for a rota that obeys all of them while breaking as few wishes as possible. Rostering is NP-hard, which LLMs fake and solvers do properly.
+- **Hard vs soft.** Hard = law, safety, approved leave: never broken. Soft = wishes, each costing penalty points (`weights` in `model.py`).
+- **Don't trust the solver either.** `verify.py` re-checks every rule with *different* logic.
+- **"Why is it impossible?"** Each hard rule gets an on/off switch (an assumption literal). CP-SAT reports which switches clash; removing them one at a time and keeping each removal that stays impossible leaves the minimal set.
+- **Repair, not re-plan.** After a sick call, the past is frozen and each change costs 50 points.
+- **The LLM proposes, code disposes.** The parser *suggests* constraints; `validate()` enforces what no message can talk around: you can only set rules for yourself, "approved leave" needs the manager's click, and every person, date and shift must exist.
+- **Options are code, words are LLM.** When a rota is impossible, the choices come from the clash list and are ranked by cost (days of leave given back; agency cover = 3). The LLM only explains. It can't offer an option the engine can't execute.
 
 ## Verified (real output, 2026-11-28)
 
 ```
-hospital  : OPTIMAL in 6.5s, verify 0 violations, soft requests 22/24
-            unmet: h15 (Meera prefers nights; fairness capped her), h26 (Lakshmi asked
-            for a night but isn't eligible for nights: unmeetable by design)
-xmas      : INFEASIBLE in 0.2s; minimal core (1.5s) = 7 seniors' approved leave
-            + "skill: N on Fri 25 Dec needs 1 senior"   (the only other senior can't do nights)
-sick n01  : repair OPTIMAL in 0.4s, 4 assignments changed vs 406 for a full re-solve,
-            verify 0; it cost one soft request (h13: Nisha gets a weekday)
-darkstore : FEASIBLE at the 20s limit (objective 481, proven bound 478 = within 0.6%),
-            verify 0 violations, soft requests 9/9
-test_solver.py: all engine checks passed (33s)
+engine     hospital OPTIMAL 3.3s, 0 violations, 23/24 soft requests (h26 unmeetable: Lakshmi can't do nights)
+           darkstore OPTIMAL 10.4s, 0 violations, 9/9
+           xmas scenario: minimal 8-rule core; sick-call repair 4 changes vs 406 for a full re-solve
+
+parser eval (DeepSeek deepseek-flash, gold labels hand-written; this is the TUNING set)
+                 exact   precision recall  over-asked under-asked hard-wrong invented-people
+  round 1 (45)   35/45   0.882     0.769   7          0           0          0
+  round 2 (51)*  45/51   0.951     0.867   4          0           0          0
+  * round 2 adds the 6 scenario messages and scores routing (any non-ok label = "send to manager")
+
+graph demo (hospital + xmas scenario, scripted manager)
+  clarify: 10 leave claims confirmed, unclear items dropped
+  INFEASIBLE -> core -> explainer -> recommends "Arjun gives back 1 day" (cost 1 vs agency 3 vs Priya's 7)
+  -> next bottleneck (D/E/N need seniors) -> second decision -> published, verify 0 violations, 20/24 wishes
+
+test_solver.py: all engine checks passed   test_agents.py: all agent checks passed (no keys at all)
 ```
 
 ## Gotchas hit
 
-- My own test was wrong first time: a seeded 5-day row for a 7-day rota. The verifier correctly flagged it as malformed *before* checking runs, so the run check never fired. Suspect the test first.
-- `SufficientAssumptionsForInfeasibility()` needs `num_workers = 1`, and it returns a *sufficient* set, not a minimal one. The deletion loop is what makes it minimal.
-- The dark store doesn't prove optimality in 20s (hospital does in 6.5s). Weekend peaks plus part-timers make it a harder search. 0.6% from the bound is fine for a rota; more seconds only shave penalty points.
+- **Model names rot, again.** The Module 17 gateway's `deepseek:deepseek-chat` is gone; DeepSeek's `/models` lists only `deepseek-flash` and `deepseek-v4-pro`. The copy here uses `deepseek-flash` with thinking disabled. **Module 17's own gateway still has the dead name.**
+- **The first explainer let the LLM recommend, and it chose badly.** It suggested cancelling a 7-day holiday "because it only disturbs one person" over a 1-day leave. Ranking moved into code (`Option.cost`); the LLM now only explains the code's pick.
+- **The parser over-asked.** Round 1 sent 7 clear messages ("dentist on the 16th morning", "HR approved Christmas Day leave") to the manager. General reading rules (natural reading first, named holidays, firm vs soft wording, clock times touch shifts) cut it to 4. The remaining 4 are defensible caution (blocking 20 weekdays for "only weekends"). Stopped tuning there to avoid overfitting the tuning set.
+- **Same input, different output.** Six identical "HR approved Christmas Day leave" messages: one came back "ambiguous" in two separate runs, even at temperature 0. Never assume determinism; the eval has to count it.
+- **My metric was wrong, not the rota.** "Prefers nights" counted as met only if more than half of someone's shifts were nights, so Meera (most nights on the ward) showed as unmet. Now it's "at least the average among people who work that shift". This raised hospital from 22/24 to 23/24 with the **same** rota.
 
 ## Not verified yet
 
-- No LLM in the loop yet: requests in `requests.jsonl` carry *hand-written* gold constraints. Session 2's parser must reproduce them from the message text alone.
-- Fairness is "minimise the busiest person's nights/weekends", not normalised for part-timers.
+- The parser numbers are on the set I tuned against. The honest number needs a held-out set (session 3).
+- Groq as parser: all runs used DeepSeek. Groq is configured as fallback but untested here.
+- The "why" answer is grounded but shallow ("I can't say more than that from the facts available"). It refuses to invent, but it doesn't yet explain per-day coverage pressure.
+- State lives in `InMemorySaver`; a restart loses an in-progress thread (Postgres in session 4).

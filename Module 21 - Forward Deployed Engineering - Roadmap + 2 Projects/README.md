@@ -4,7 +4,7 @@
 > 1. [`fde-case-study.md`](fde-case-study.md): a retrospective case study of Module 10 (live at https://agentic-chat-sepia.vercel.app).
 > 2. [`project - SupportDesk Triage/`](project%20-%20SupportDesk%20Triage/): a new FDE project run end to end, from customer problem to scope, eval, build, deploy (https://supportdesk-triage.vercel.app) and measured before/after. Start at its [CASE_STUDY.md](project%20-%20SupportDesk%20Triage/CASE_STUDY.md).
 >
-> 3. [`project - RotaGuard/`](project%20-%20RotaGuard/): an agentic rostering engine (the LLM negotiates, a CP-SAT solver guarantees the schedule) for a hospital ward and a dark store. Session 1 of 4 is done (the engine); see its [NOTES.md](project%20-%20RotaGuard/NOTES.md).
+> 3. [`project - RotaGuard/`](project%20-%20RotaGuard/): an agentic rostering engine (the LLM negotiates, a CP-SAT solver guarantees the schedule) for a hospital ward and a dark store. Sessions 1-2 of 4 are done (the engine and the agents); see its [NOTES.md](project%20-%20RotaGuard/NOTES.md).
 >
 > The build plan below is kept for reference.
 

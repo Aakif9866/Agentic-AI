@@ -87,9 +87,13 @@ def satisfied(c, rules: Rules, rota: dict) -> bool:
     if isinstance(c, DayOff):
         return not any(s and _matches(c, rules, d) and (not c.shifts or s in c.shifts) for d, s in enumerate(row))
     if isinstance(c, PreferShift):
-        worked = [s for s in row if s]
-        n = sum(s == c.shift for s in worked)
-        return n == 0 if c.avoid else n * 2 >= len(worked) > 0
+        n = row.count(c.shift)
+        if c.avoid:
+            return n == 0
+        # "prefers X" = at least as much X as the average person who works X
+        # (was ">= half my shifts", which marked "happy to do extra nights" unmet on the ward's top night-worker)
+        others = [r.count(c.shift) for r in rota.values() if c.shift in r]
+        return n > 0 and n * len(others) >= sum(others)
     if isinstance(c, AvoidPairing):
         other = rota.get(c.other, [None] * len(row))
         return not any(a and a == b and (not c.shifts or a in c.shifts) for a, b in zip(row, other))

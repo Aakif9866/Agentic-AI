@@ -63,6 +63,7 @@ jobs:
         run: |
           uv sync --frozen
           uv run python test_solver.py
+          uv run python test_agents.py   # LLM calls stubbed; no keys in CI
 
       # --- Hygiene: no key-shaped strings committed anywhere
       - name: Secret scan

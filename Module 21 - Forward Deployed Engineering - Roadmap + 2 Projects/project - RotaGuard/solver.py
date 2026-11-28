@@ -33,7 +33,7 @@ def rest_pairs(rules: Rules) -> list[tuple[str, str]]:
 
 
 def build(rules: Rules, people, requests: list[Request], *, prev: dict | None = None,
-          freeze_before: int = 0, assume: bool = False, objective: bool = True) -> Built:
+          freeze_before: int = 0, assume: bool = False, objective: bool = True, relax=()) -> Built:
     m = cp_model.CpModel()
     D, S = range(rules.days), list(rules.shifts)
     P = {p.id: p for p in people}
@@ -41,6 +41,8 @@ def build(rules: Rules, people, requests: list[Request], *, prev: dict | None = 
     b = Built(m, x)
 
     def hard(expr, name):
+        if name in relax:  # the manager explicitly accepted breaking this rule (e.g. agency cover)
+            return
         ct = m.Add(expr)
         if assume:  # each named rule gets a switch so we can ask "which rules clash?"
             if name not in b.groups:
@@ -156,9 +158,10 @@ def _rota(solver, b: Built, rules: Rules, people) -> dict:
     return rota
 
 
-def solve(rules: Rules, people, requests, *, time_limit: float = 20, prev=None, freeze_before=0, workers=8) -> dict:
+def solve(rules: Rules, people, requests, *, time_limit: float = 20, prev=None, freeze_before=0, workers=8,
+          relax=()) -> dict:
     t0 = time.time()
-    b = build(rules, people, requests, prev=prev, freeze_before=freeze_before)
+    b = build(rules, people, requests, prev=prev, freeze_before=freeze_before, relax=relax)
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = time_limit
     solver.parameters.num_workers = workers
@@ -170,13 +173,13 @@ def solve(rules: Rules, people, requests, *, time_limit: float = 20, prev=None, 
             "rota": _rota(solver, b, rules, people) if ok else None}
 
 
-def conflict_core(rules: Rules, people, requests, *, time_limit: float = 30) -> list[str] | None:
+def conflict_core(rules: Rules, people, requests, *, time_limit: float = 30, relax=()) -> list[str] | None:
     """Smallest set of rules that can't all hold at once (None if feasible).
 
     CP-SAT gives a sufficient set of clashing assumptions; we then delete one at a
     time and keep each deletion that stays infeasible, so every rule left is needed.
     """
-    b = build(rules, people, requests, assume=True, objective=False)
+    b = build(rules, people, requests, assume=True, objective=False, relax=relax)
     name = {lit.Index(): n for n, lit in b.groups.items()}
 
     def infeasible(lits) -> tuple[bool, list]:
