@@ -57,6 +57,13 @@ jobs:
           uv sync --frozen
           uv run python test_triage.py
 
+      # --- Module 21 RotaGuard: CP-SAT engine, verifier, repair, conflict core (no LLM, ~35s)
+      - name: Module 21 — RotaGuard engine tests
+        working-directory: "Module 21 - Forward Deployed Engineering - Roadmap + 2 Projects/project - RotaGuard"
+        run: |
+          uv sync --frozen
+          uv run python test_solver.py
+
       # --- Hygiene: no key-shaped strings committed anywhere
       - name: Secret scan
         run: |

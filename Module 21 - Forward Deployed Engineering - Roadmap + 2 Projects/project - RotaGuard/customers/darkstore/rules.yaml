@@ -1,0 +1,25 @@
+# Customer #2: quick-commerce dark store. Same engine, different rules file.
+name: "QuickKart Dark Store - Koramangala"
+start_date: 2026-12-07
+days: 28
+shifts:
+  M: {start: 6, hours: 6}     # morning 06-12
+  A: {start: 12, hours: 6}    # afternoon 12-18
+  P: {start: 18, hours: 6}    # peak/close 18-24
+coverage:
+  M: {min: 3, max: 4}
+  A: {min: 3, max: 4}
+  P: {min: 4, max: 6}
+coverage_overrides:           # weekend evening order rush
+  fri: {A: {min: 4, max: 5}, P: {min: 6, max: 7}}
+  sat: {A: {min: 4, max: 5}, P: {min: 6, max: 7}}
+  sun: {A: {min: 4, max: 5}, P: {min: 6, max: 7}}
+skill_min:
+  M: {lead: 1}
+  A: {lead: 1}
+  P: {lead: 1}
+min_rest_hours: 10            # no closing -> next-day opening
+max_hours_per_week: 48
+max_consecutive_days: 6
+max_consecutive: {P: 5}
+fair_shifts: [P, weekend]

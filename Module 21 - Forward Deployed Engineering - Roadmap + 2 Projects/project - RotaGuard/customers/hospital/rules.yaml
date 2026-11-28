@@ -1,0 +1,24 @@
+# Customer #1: 25-bed medical ward, 4-week rota over Christmas/New Year.
+name: "St. Ann's Hospital - Ward 4B"
+start_date: 2026-12-07        # a Monday
+days: 28
+shifts:
+  D: {start: 7, hours: 8}     # day     07-15
+  E: {start: 15, hours: 8}    # evening 15-23
+  N: {start: 23, hours: 8}    # night   23-07
+coverage:
+  D: {min: 6, max: 7}
+  E: {min: 5, max: 6}
+  N: {min: 3, max: 4}
+coverage_overrides:
+  sat: {D: {min: 5, max: 6}, E: {min: 4, max: 5}}
+  sun: {D: {min: 5, max: 6}, E: {min: 4, max: 5}}
+skill_min:                    # safety: a senior nurse in charge of every shift
+  D: {senior: 1}
+  E: {senior: 1}
+  N: {senior: 1}
+min_rest_hours: 11            # no evening -> next-day early, no night -> day
+max_hours_per_week: 48
+max_consecutive_days: 6
+max_consecutive: {N: 4}
+fair_shifts: [N, weekend]

@@ -1,0 +1,6 @@
+{"id": "x1", "person": "n01", "message": "HR approved Christmas Day leave", "constraints": [{"type": "day_off", "person": "n01", "dates": ["2026-12-25"], "hard": true}]}
+{"id": "x2", "person": "n02", "message": "HR approved Christmas Day leave", "constraints": [{"type": "day_off", "person": "n02", "dates": ["2026-12-25"], "hard": true}]}
+{"id": "x3", "person": "n04", "message": "HR approved Christmas Day leave", "constraints": [{"type": "day_off", "person": "n04", "dates": ["2026-12-25"], "hard": true}]}
+{"id": "x4", "person": "n06", "message": "HR approved Christmas Day leave", "constraints": [{"type": "day_off", "person": "n06", "dates": ["2026-12-25"], "hard": true}]}
+{"id": "x5", "person": "n07", "message": "HR approved Christmas Day leave", "constraints": [{"type": "day_off", "person": "n07", "dates": ["2026-12-25"], "hard": true}]}
+{"id": "x6", "person": "n08", "message": "HR approved Christmas Day leave", "constraints": [{"type": "day_off", "person": "n08", "dates": ["2026-12-25"], "hard": true}]}
