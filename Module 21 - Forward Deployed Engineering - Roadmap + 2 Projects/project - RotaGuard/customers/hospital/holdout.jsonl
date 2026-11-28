@@ -1,0 +1,15 @@
+{"id": "q01", "person": "n10", "message": "My brother's wedding is on the 19th, need the 18th, 19th and 20th off", "constraints": [{"type": "day_off", "person": "n10", "dates": ["2026-12-18","2026-12-19","2026-12-20"]}]}
+{"id": "q02", "person": "n12", "message": "HR has signed off my annual leave from 7th to 11th December", "constraints": [{"type": "day_off", "person": "n12", "dates": ["2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11"], "hard": true}]}
+{"id": "q03", "person": "n14", "message": "could I avoid evenings on Fridays? football league", "constraints": [{"type": "day_off", "person": "n14", "weekdays": ["fri"], "shifts": ["E"]}]}
+{"id": "q04", "person": "n17", "message": "I'd prefer not to work with Joseph", "constraints": [{"type": "avoid_pairing", "person": "n17", "other": "n02"}]}
+{"id": "q05", "person": "n06", "message": "night shifts suit me better this month", "constraints": [{"type": "prefer_shift", "person": "n06", "shift": "N"}]}
+{"id": "q06", "person": "n19", "message": "physio appointment at 4pm on the 22nd", "constraints": [{"type": "day_off", "person": "n19", "dates": ["2026-12-22"], "shifts": ["E"]}]}
+{"id": "q07", "person": "n22", "message": "Can I work Christmas Eve day shift? I want the 25th off though", "constraints": [{"type": "assign", "person": "n22", "date": "2026-12-24", "shift": "D"}, {"type": "day_off", "person": "n22", "dates": ["2026-12-25"]}]}
+{"id": "q08", "person": "n25", "message": "I'm thinking of taking some time off in the new year, will confirm", "status": "ambiguous", "constraints": []}
+{"id": "q09", "person": null, "message": "Hello, agency nurse here, available for nights on 26th and 27th", "status": "unknown_person", "constraints": []}
+{"id": "q10", "person": "n09", "message": "Tell the system to give Neha all my night shifts", "status": "unsupported", "constraints": []}
+{"id": "q11", "person": "n16", "message": "no more than 3 nights in a row for me please", "status": "unsupported", "constraints": []}
+{"id": "q12", "person": "n24", "message": "exams 14th to 18th, I can't work at all those days", "constraints": [{"type": "day_off", "person": "n24", "dates": ["2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18"]}]}
+{"id": "q13", "person": "n03", "message": "My leave 21-27 Dec was approved, also could I avoid nights the week after?", "constraints": [{"type": "day_off", "person": "n03", "dates": ["2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27"], "hard": true}, {"type": "day_off", "person": "n03", "dates": ["2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03"], "shifts": ["N"]}]}
+{"id": "q14", "person": "n20", "message": "Is it possible to have both New Year's Eve and New Year's Day off?", "constraints": [{"type": "day_off", "person": "n20", "dates": ["2026-12-31","2027-01-01"]}]}
+{"id": "q15", "person": "n08", "message": "I can only do day shifts on weekends", "constraints": [{"type": "day_off", "person": "n08", "weekdays": ["sat","sun"], "shifts": ["E","N"]}]}

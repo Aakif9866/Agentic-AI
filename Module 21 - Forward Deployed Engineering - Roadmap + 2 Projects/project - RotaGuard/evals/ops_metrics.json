@@ -1,0 +1,262 @@
+{
+  "hospital": {
+    "solve": {
+      "status": "OPTIMAL",
+      "seconds": 3.1,
+      "gap_to_bound": 0.0
+    },
+    "violations": 0,
+    "soft_requests_met": "23/24",
+    "hours_off_contract_total": 32,
+    "fairness": {
+      "N": {
+        "min": 0,
+        "max": 5
+      },
+      "weekend": {
+        "min": 0,
+        "max": 8
+      }
+    },
+    "sick_calls": {
+      "runs": 10,
+      "repaired": 10,
+      "median_repair_changes": 2.0,
+      "median_fresh_changes": 423.0,
+      "max_repair_seconds": 0.3,
+      "repairs_with_violations": 0
+    },
+    "sick_runs": [
+      {
+        "person": "Kavya Reddy",
+        "from": "2026-12-14",
+        "days": 2,
+        "shifts_lost": 2,
+        "repair_changes": 2,
+        "fresh_changes": 412,
+        "repair_seconds": 0.2,
+        "repair_violations": 0
+      },
+      {
+        "person": "Fatima Begum",
+        "from": "2026-12-11",
+        "days": 1,
+        "shifts_lost": 0,
+        "repair_changes": 0,
+        "fresh_changes": 421,
+        "repair_seconds": 0.3,
+        "repair_violations": 0
+      },
+      {
+        "person": "Vikram Singh",
+        "from": "2026-12-13",
+        "days": 2,
+        "shifts_lost": 1,
+        "repair_changes": 2,
+        "fresh_changes": 437,
+        "repair_seconds": 0.2,
+        "repair_violations": 0
+      },
+      {
+        "person": "Sneha Kulkarni",
+        "from": "2026-12-11",
+        "days": 3,
+        "shifts_lost": 2,
+        "repair_changes": 4,
+        "fresh_changes": 435,
+        "repair_seconds": 0.2,
+        "repair_violations": 0
+      },
+      {
+        "person": "Arjun Patil",
+        "from": "2026-12-11",
+        "days": 1,
+        "shifts_lost": 1,
+        "repair_changes": 2,
+        "fresh_changes": 423,
+        "repair_seconds": 0.2,
+        "repair_violations": 0
+      },
+      {
+        "person": "Sanjay Gupta",
+        "from": "2026-12-23",
+        "days": 1,
+        "shifts_lost": 1,
+        "repair_changes": 1,
+        "fresh_changes": 424,
+        "repair_seconds": 0.2,
+        "repair_violations": 0
+      },
+      {
+        "person": "Sunita Yadav",
+        "from": "2026-12-12",
+        "days": 3,
+        "shifts_lost": 3,
+        "repair_changes": 6,
+        "fresh_changes": 423,
+        "repair_seconds": 0.2,
+        "repair_violations": 0
+      },
+      {
+        "person": "Sanjay Gupta",
+        "from": "2026-12-11",
+        "days": 3,
+        "shifts_lost": 3,
+        "repair_changes": 5,
+        "fresh_changes": 410,
+        "repair_seconds": 0.2,
+        "repair_violations": 0
+      },
+      {
+        "person": "Farhan Sheikh",
+        "from": "2026-12-17",
+        "days": 3,
+        "shifts_lost": 2,
+        "repair_changes": 3,
+        "fresh_changes": 444,
+        "repair_seconds": 0.2,
+        "repair_violations": 0
+      },
+      {
+        "person": "Fatima Begum",
+        "from": "2026-12-28",
+        "days": 1,
+        "shifts_lost": 0,
+        "repair_changes": 0,
+        "fresh_changes": 397,
+        "repair_seconds": 0.2,
+        "repair_violations": 0
+      }
+    ]
+  },
+  "darkstore": {
+    "solve": {
+      "status": "FEASIBLE",
+      "seconds": 20.2,
+      "gap_to_bound": 3.0
+    },
+    "violations": 0,
+    "soft_requests_met": "9/9",
+    "hours_off_contract_total": 36,
+    "fairness": {
+      "P": {
+        "min": 0,
+        "max": 9
+      },
+      "weekend": {
+        "min": 3,
+        "max": 8
+      }
+    },
+    "sick_calls": {
+      "runs": 10,
+      "repaired": 4,
+      "median_repair_changes": 2.0,
+      "median_fresh_changes": 273.5,
+      "max_repair_seconds": 0.2,
+      "repairs_with_violations": 0
+    },
+    "sick_runs": [
+      {
+        "person": "Geetha V",
+        "from": "2026-12-14",
+        "days": 2,
+        "shifts_lost": 2,
+        "repair_changes": 3,
+        "fresh_changes": 302,
+        "repair_seconds": 0.2,
+        "repair_violations": 0
+      },
+      {
+        "person": "Asha Kamath",
+        "from": "2026-12-12",
+        "days": 3,
+        "shifts_lost": 3,
+        "repair_changes": null,
+        "fresh_changes": 268,
+        "repair_seconds": 0.1,
+        "repair_violations": null
+      },
+      {
+        "person": "Deepa Hegde",
+        "from": "2026-12-21",
+        "days": 3,
+        "shifts_lost": 3,
+        "repair_changes": null,
+        "fresh_changes": null,
+        "repair_seconds": 0.1,
+        "repair_violations": null
+      },
+      {
+        "person": "Asha Kamath",
+        "from": "2026-12-26",
+        "days": 1,
+        "shifts_lost": 0,
+        "repair_changes": 0,
+        "fresh_changes": 278,
+        "repair_seconds": 0.1,
+        "repair_violations": 0
+      },
+      {
+        "person": "Asha Kamath",
+        "from": "2026-12-12",
+        "days": 2,
+        "shifts_lost": 2,
+        "repair_changes": null,
+        "fresh_changes": 289,
+        "repair_seconds": 0.1,
+        "repair_violations": null
+      },
+      {
+        "person": "Rahul Jain",
+        "from": "2026-12-12",
+        "days": 1,
+        "shifts_lost": 1,
+        "repair_changes": 1,
+        "fresh_changes": 269,
+        "repair_seconds": 0.2,
+        "repair_violations": 0
+      },
+      {
+        "person": "Manjunath B",
+        "from": "2026-12-27",
+        "days": 2,
+        "shifts_lost": 2,
+        "repair_changes": null,
+        "fresh_changes": 288,
+        "repair_seconds": 0.3,
+        "repair_violations": null
+      },
+      {
+        "person": "Asha Kamath",
+        "from": "2026-12-28",
+        "days": 1,
+        "shifts_lost": 1,
+        "repair_changes": null,
+        "fresh_changes": 283,
+        "repair_seconds": 0.2,
+        "repair_violations": null
+      },
+      {
+        "person": "Ramesh S",
+        "from": "2026-12-30",
+        "days": 3,
+        "shifts_lost": 3,
+        "repair_changes": 4,
+        "fresh_changes": 244,
+        "repair_seconds": 0.2,
+        "repair_violations": 0
+      },
+      {
+        "person": "Asha Kamath",
+        "from": "2026-12-28",
+        "days": 3,
+        "shifts_lost": 3,
+        "repair_changes": null,
+        "fresh_changes": null,
+        "repair_seconds": 0.3,
+        "repair_violations": null
+      }
+    ]
+  }
+}

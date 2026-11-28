@@ -82,7 +82,7 @@ def violations(rules: Rules, people: list[Person], rota: dict, requests: list[Re
 
 def satisfied(c, rules: Rules, rota: dict) -> bool:
     row = rota.get(c.person)
-    if row is None:
+    if row is None or len(row) != rules.days:  # malformed rows (e.g. an LLM-written rota) count as unmet
         return False
     if isinstance(c, DayOff):
         return not any(s and _matches(c, rules, d) and (not c.shifts or s in c.shifts) for d, s in enumerate(row))

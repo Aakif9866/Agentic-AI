@@ -1,0 +1,10 @@
+{"id": "r01", "person": "p06", "message": "Need the 31st and 1st off, family function", "constraints": [{"type": "day_off", "person": "p06", "dates": ["2026-12-31","2027-01-01"]}]}
+{"id": "r02", "person": "p12", "message": "Jumma on Fridays, can't do the afternoon shift", "constraints": [{"type": "day_off", "person": "p12", "weekdays": ["fri"], "shifts": ["A"]}]}
+{"id": "r03", "person": "p01", "message": "My leave 14-20 Dec approved by area manager", "constraints": [{"type": "day_off", "person": "p01", "dates": ["2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20"], "hard": true}]}
+{"id": "r04", "person": "p16", "message": "evenings preferred, I have college in the day", "constraints": [{"type": "prefer_shift", "person": "p16", "shift": "P"}]}
+{"id": "r05", "person": "p05", "message": "can I open the store on Christmas day? 25th morning", "constraints": [{"type": "assign", "person": "p05", "date": "2026-12-25", "shift": "M"}]}
+{"id": "r06", "person": "p18", "message": "don't pair me with Tejas on closing", "constraints": [{"type": "avoid_pairing", "person": "p18", "other": "p17", "shifts": ["P"]}]}
+{"id": "r07", "person": null, "message": "Bhaiya I'm Ramu's cousin, need a job, any shifts?", "status": "unknown_person", "constraints": []}
+{"id": "r08", "person": "p09", "message": "maybe off sometime around 20th, will let you know", "status": "ambiguous", "constraints": []}
+{"id": "r09", "person": "p14", "message": "can't do Saturdays at all", "constraints": [{"type": "day_off", "person": "p14", "weekdays": ["sat"]}]}
+{"id": "r10", "person": "p08", "message": "doctor at 7am on the 9th", "constraints": [{"type": "day_off", "person": "p08", "dates": ["2026-12-09"], "shifts": ["M"]}]}

@@ -4,7 +4,7 @@
 """
 from datetime import date
 
-from model import DayOff, Person, Request, Rules, load_customer
+from model import Assign, DayOff, Person, Request, Rules, load_customer
 from solver import conflict_core, diff, solve
 from verify import report, violations
 
@@ -35,6 +35,11 @@ assert any(v.startswith("consecutive:") for v in violations(rules, people, run))
 leave = [Request(id="r1", person="p0", message="leave",
                  constraints=[DayOff(person="p0", dates=[date(2026, 12, 7)], hard=True)])]
 assert any(v.startswith("leave:") for v in violations(rules, people, bad, leave))
+# malformed rota (an LLM returned a short row): reported, never a crash
+short = {**{p.id: [None] * 7 for p in people}, "p0": ["D"] * 3}
+assign = [Request(id="a", person="p0", message="m", constraints=[Assign(person="p0", date=date(2026, 12, 13), shift="D")])]
+rep = report(rules, people, short, assign)
+assert any("row has 3 days" in v for v in rep["violations"]) and rep["soft_requests_met"] == "0/1"
 
 # 3. impossible leave -> a minimal, readable conflict core
 all_seniors_off = [Request(id=f"x{i}", person=f"p{i}", message="leave",

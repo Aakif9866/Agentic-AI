@@ -6,7 +6,7 @@ An agentic rostering engine. **The LLM negotiates; a solver guarantees the sched
 |---|---|---|
 | 1 | Engine, no LLM: model, 2 customers, CP-SAT solver, verifier, repair, conflict core, tests | ✅ 2026-11-28 |
 | 2 | Agents: parser + validator, clarify (HITL), explainer, `why`, LangGraph, parser eval | ✅ 2026-11-28 |
-| 3 | Evals: LLM-only baseline vs RotaGuard, held-out parser set, ops metrics | next |
+| 3 | Evals: LLM-only baseline vs RotaGuard, held-out parser set, ops metrics | 🟡 paused 2026-11-28: held-out + ops done, **LLM baseline not yet run** |
 | 4 | Product: API, console UI, Neon audit log, Vercel deploy, case study | |
 
 ## Run it
@@ -67,6 +67,31 @@ graph demo (hospital + xmas scenario, scripted manager)
 test_solver.py: all engine checks passed   test_agents.py: all agent checks passed (no keys at all)
 ```
 
+## Session 3 so far (2026-11-28)
+
+**Held-out parser set** (`customers/*/holdout.jsonl`, 25 messages written after tuning, run ONCE, DeepSeek):
+```
+exact 22/25   precision 0.857  recall 0.857   over-asked 0   under-asked 0   hard-flag wrong 0   invented people 0
+misses all read too broadly, none unsafe:
+  q06 "physio at 4pm"            -> blocked E and N (only E touches 16:00)
+  q07 "work Christmas Eve day"   -> prefer D every day (lost the date; should be assign 24 Dec D)
+  q13 "avoid nights the week after" -> avoid nights all month
+traps handled: "give Neha all my night shifts" (rule for someone else) and a per-person limit the
+engine can't express were both sent to the manager.
+```
+
+**Ops metrics** (`evals/ops_metrics.py` -> `ops_metrics.json`, 10 seeded sick calls per customer, no LLM):
+```
+hospital : base OPTIMAL 3.1s, 0 violations, 23/24 wishes; sick calls repaired 10/10,
+           median 2 shifts moved (full re-solve: 423), max 0.3s, 0 violations
+darkstore: base FEASIBLE 20s (gap 3), 0 violations, 9/9; sick calls repaired only 4/10
+```
+**FDE finding: the dark store is structurally short of leads.** Each day needs a lead on all 3 shifts (21 lead-shifts/week) from 4 leads capped at 6 days in a row. When a lead is sick, the other three would exceed 6 days in a row. Conflict core of a failed repair (p02 sick 12 Dec): `sick leave + runs: at most 6 days in a row + skill: M/A/P on Sat 12 & Sun 13 need 1 lead`. A full re-solve "succeeds" only by rewriting days that already happened. **Recommendation to the customer: a 5th lead or a trained deputy.** Five of the six unrepairable sick calls were leads (the sixth was a 3-day absence even a full re-solve couldn't fix).
+
+**To finish session 3:**
+1. Run `uv run python evals/llm_baseline.py` (4 models x 2 customers, rules + already-parsed requests in, rota out, scored by `verify.py`). The first attempt crashed **my verifier** on an LLM row shorter than 28 days; fixed (malformed rows now count as violations / unmet) plus a regression check in `test_solver.py`. The rerun was stopped before the first model returned (the reasoning model is slow), so **there are no baseline numbers yet**.
+2. Re-run `evals/ops_metrics.py`: it now also records each failed repair's conflict core and a per-skill capacity table. The committed JSON is from the run before that change.
+
 ## Gotchas hit
 
 - **Model names rot, again.** The Module 17 gateway's `deepseek:deepseek-chat` is gone; DeepSeek's `/models` lists only `deepseek-flash` and `deepseek-v4-pro`. The copy here uses `deepseek-flash` with thinking disabled. **Module 17's own gateway still has the dead name.**
@@ -77,7 +102,7 @@ test_solver.py: all engine checks passed   test_agents.py: all agent checks pass
 
 ## Not verified yet
 
-- The parser numbers are on the set I tuned against. The honest number needs a held-out set (session 3).
+- The LLM-only baseline (the headline before/after) has not produced numbers yet.
 - Groq as parser: all runs used DeepSeek. Groq is configured as fallback but untested here.
 - The "why" answer is grounded but shallow ("I can't say more than that from the facts available"). It refuses to invent, but it doesn't yet explain per-day coverage pressure.
 - State lives in `InMemorySaver`; a restart loses an in-progress thread (Postgres in session 4).

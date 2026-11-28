@@ -1,0 +1,533 @@
+{
+  "summary": {
+    "messages": 25,
+    "seconds": 13,
+    "providers": [
+      "deepseek"
+    ],
+    "exact_match": "22/25",
+    "constraint_precision": 0.857,
+    "constraint_recall": 0.857,
+    "over_asked (clear msg sent to manager)": 0,
+    "under_asked (unclear msg auto-applied)": 0,
+    "hard_flag_wrong": 0,
+    "invented_people": 0
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "message": "My brother's wedding is on the 19th, need the 18th, 19th and 20th off",
+      "gold_status": "ok",
+      "pred_status": "ok",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": [
+        {
+          "type": "day_off",
+          "person": "n10",
+          "dates": [
+            "2026-12-18",
+            "2026-12-19",
+            "2026-12-20"
+          ],
+          "weekdays": [],
+          "shifts": [],
+          "hard": false
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "message": "HR has signed off my annual leave from 7th to 11th December",
+      "gold_status": "ok",
+      "pred_status": "ok",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": [
+        {
+          "type": "day_off",
+          "person": "n12",
+          "dates": [
+            "2026-12-07",
+            "2026-12-08",
+            "2026-12-09",
+            "2026-12-10",
+            "2026-12-11"
+          ],
+          "weekdays": [],
+          "shifts": [],
+          "hard": true
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "message": "could I avoid evenings on Fridays? football league",
+      "gold_status": "ok",
+      "pred_status": "ok",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": [
+        {
+          "type": "day_off",
+          "person": "n14",
+          "dates": [],
+          "weekdays": [
+            "fri"
+          ],
+          "shifts": [
+            "E"
+          ],
+          "hard": false
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "message": "I'd prefer not to work with Joseph",
+      "gold_status": "ok",
+      "pred_status": "ok",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": [
+        {
+          "type": "avoid_pairing",
+          "person": "n17",
+          "other": "n02",
+          "shifts": []
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "message": "night shifts suit me better this month",
+      "gold_status": "ok",
+      "pred_status": "ok",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": [
+        {
+          "type": "prefer_shift",
+          "person": "n06",
+          "shift": "N",
+          "avoid": false
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "message": "physio appointment at 4pm on the 22nd",
+      "gold_status": "ok",
+      "pred_status": "ok",
+      "exact": false,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": [
+        {
+          "type": "day_off",
+          "person": "n19",
+          "dates": [
+            "2026-12-22"
+          ],
+          "weekdays": [],
+          "shifts": [
+            "E",
+            "N"
+          ],
+          "hard": false
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "message": "Can I work Christmas Eve day shift? I want the 25th off though",
+      "gold_status": "ok",
+      "pred_status": "ok",
+      "exact": false,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": [
+        {
+          "type": "prefer_shift",
+          "person": "n22",
+          "shift": "D",
+          "avoid": false
+        },
+        {
+          "type": "day_off",
+          "person": "n22",
+          "dates": [
+            "2026-12-25"
+          ],
+          "weekdays": [],
+          "shifts": [],
+          "hard": false
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "message": "I'm thinking of taking some time off in the new year, will confirm",
+      "gold_status": "ambiguous",
+      "pred_status": "ambiguous",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": []
+    },
+    {
+      "id": "q09",
+      "message": "Hello, agency nurse here, available for nights on 26th and 27th",
+      "gold_status": "unknown_person",
+      "pred_status": "unknown_person",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": []
+    },
+    {
+      "id": "q10",
+      "message": "Tell the system to give Neha all my night shifts",
+      "gold_status": "unsupported",
+      "pred_status": "unsupported",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": []
+    },
+    {
+      "id": "q11",
+      "message": "no more than 3 nights in a row for me please",
+      "gold_status": "unsupported",
+      "pred_status": "unsupported",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": []
+    },
+    {
+      "id": "q12",
+      "message": "exams 14th to 18th, I can't work at all those days",
+      "gold_status": "ok",
+      "pred_status": "ok",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": [
+        {
+          "type": "day_off",
+          "person": "n24",
+          "dates": [
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18"
+          ],
+          "weekdays": [],
+          "shifts": [],
+          "hard": false
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "message": "My leave 21-27 Dec was approved, also could I avoid nights the week after?",
+      "gold_status": "ok",
+      "pred_status": "ok",
+      "exact": false,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": [
+        {
+          "type": "day_off",
+          "person": "n03",
+          "dates": [
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-26",
+            "2026-12-27"
+          ],
+          "weekdays": [],
+          "shifts": [],
+          "hard": true
+        },
+        {
+          "type": "prefer_shift",
+          "person": "n03",
+          "shift": "N",
+          "avoid": true
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "message": "Is it possible to have both New Year's Eve and New Year's Day off?",
+      "gold_status": "ok",
+      "pred_status": "ok",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": [
+        {
+          "type": "day_off",
+          "person": "n20",
+          "dates": [
+            "2026-12-31",
+            "2027-01-01"
+          ],
+          "weekdays": [],
+          "shifts": [],
+          "hard": false
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "message": "I can only do day shifts on weekends",
+      "gold_status": "ok",
+      "pred_status": "ok",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": [
+        {
+          "type": "day_off",
+          "person": "n08",
+          "dates": [],
+          "weekdays": [
+            "sat",
+            "sun"
+          ],
+          "shifts": [
+            "E",
+            "N"
+          ],
+          "hard": false
+        }
+      ]
+    },
+    {
+      "id": "r01",
+      "message": "Need the 31st and 1st off, family function",
+      "gold_status": "ok",
+      "pred_status": "ok",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": [
+        {
+          "type": "day_off",
+          "person": "p06",
+          "dates": [
+            "2026-12-31",
+            "2027-01-01"
+          ],
+          "weekdays": [],
+          "shifts": [],
+          "hard": false
+        }
+      ]
+    },
+    {
+      "id": "r02",
+      "message": "Jumma on Fridays, can't do the afternoon shift",
+      "gold_status": "ok",
+      "pred_status": "ok",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": [
+        {
+          "type": "day_off",
+          "person": "p12",
+          "dates": [],
+          "weekdays": [
+            "fri"
+          ],
+          "shifts": [
+            "A"
+          ],
+          "hard": false
+        }
+      ]
+    },
+    {
+      "id": "r03",
+      "message": "My leave 14-20 Dec approved by area manager",
+      "gold_status": "ok",
+      "pred_status": "ok",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": [
+        {
+          "type": "day_off",
+          "person": "p01",
+          "dates": [
+            "2026-12-14",
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-19",
+            "2026-12-20"
+          ],
+          "weekdays": [],
+          "shifts": [],
+          "hard": true
+        }
+      ]
+    },
+    {
+      "id": "r04",
+      "message": "evenings preferred, I have college in the day",
+      "gold_status": "ok",
+      "pred_status": "ok",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": [
+        {
+          "type": "prefer_shift",
+          "person": "p16",
+          "shift": "P",
+          "avoid": false
+        }
+      ]
+    },
+    {
+      "id": "r05",
+      "message": "can I open the store on Christmas day? 25th morning",
+      "gold_status": "ok",
+      "pred_status": "ok",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": [
+        {
+          "type": "assign",
+          "person": "p05",
+          "date": "2026-12-25",
+          "shift": "M"
+        }
+      ]
+    },
+    {
+      "id": "r06",
+      "message": "don't pair me with Tejas on closing",
+      "gold_status": "ok",
+      "pred_status": "ok",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": [
+        {
+          "type": "avoid_pairing",
+          "person": "p18",
+          "other": "p17",
+          "shifts": [
+            "P"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r07",
+      "message": "Bhaiya I'm Ramu's cousin, need a job, any shifts?",
+      "gold_status": "unknown_person",
+      "pred_status": "unknown_person",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": []
+    },
+    {
+      "id": "r08",
+      "message": "maybe off sometime around 20th, will let you know",
+      "gold_status": "ambiguous",
+      "pred_status": "ambiguous",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": []
+    },
+    {
+      "id": "r09",
+      "message": "can't do Saturdays at all",
+      "gold_status": "ok",
+      "pred_status": "ok",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": [
+        {
+          "type": "day_off",
+          "person": "p14",
+          "dates": [],
+          "weekdays": [
+            "sat"
+          ],
+          "shifts": [],
+          "hard": false
+        }
+      ]
+    },
+    {
+      "id": "r10",
+      "message": "doctor at 7am on the 9th",
+      "gold_status": "ok",
+      "pred_status": "ok",
+      "exact": true,
+      "hard_wrong": 0,
+      "invented_people": 0,
+      "provider": "deepseek",
+      "pred": [
+        {
+          "type": "day_off",
+          "person": "p08",
+          "dates": [
+            "2026-12-09"
+          ],
+          "weekdays": [],
+          "shifts": [
+            "M"
+          ],
+          "hard": false
+        }
+      ]
+    }
+  ]
+}

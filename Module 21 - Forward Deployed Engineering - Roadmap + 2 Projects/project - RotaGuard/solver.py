@@ -173,13 +173,14 @@ def solve(rules: Rules, people, requests, *, time_limit: float = 20, prev=None, 
             "rota": _rota(solver, b, rules, people) if ok else None}
 
 
-def conflict_core(rules: Rules, people, requests, *, time_limit: float = 30, relax=()) -> list[str] | None:
+def conflict_core(rules: Rules, people, requests, *, time_limit: float = 30, relax=(), prev=None,
+                  freeze_before: int = 0) -> list[str] | None:
     """Smallest set of rules that can't all hold at once (None if feasible).
 
     CP-SAT gives a sufficient set of clashing assumptions; we then delete one at a
     time and keep each deletion that stays infeasible, so every rule left is needed.
     """
-    b = build(rules, people, requests, assume=True, objective=False, relax=relax)
+    b = build(rules, people, requests, assume=True, objective=False, relax=relax, prev=prev, freeze_before=freeze_before)
     name = {lit.Index(): n for n, lit in b.groups.items()}
 
     def infeasible(lits) -> tuple[bool, list]:
