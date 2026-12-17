@@ -1,0 +1,10 @@
+Weekly sync — 20 Nov 2026
+Attendees: Priya, Omar, Lena, Sam
+
+- Decided to move the launch to 5 Dec because of the API key delay.
+- Priya will get production keys from security by 25 Nov. Urgent.
+- Omar to write release notes for Beta, no fixed date.
+- Lena will run the Gamma design review on Monday (24 Nov).
+- Someone needs to update the pricing page before launch.
+- Sam to prepare the demo video by 3 Dec.
+- Agreed to drop the legacy export feature.

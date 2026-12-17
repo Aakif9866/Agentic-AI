@@ -1,0 +1,3 @@
+Sample file for the agent to read.
+Project Alpha: deadline Friday. Owner: Priya. Status: blocked on API keys.
+Project Beta: shipped last week. Owner: Omar. Follow-up: write release notes.

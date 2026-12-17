@@ -1,0 +1,3 @@
+Learning all the things executable via docs one by one
+also using the claude API properly to complete the stuff
+

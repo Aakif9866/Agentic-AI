@@ -1,0 +1,11 @@
+[project]
+name = "streaming-demo"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=2.16.0",
+    "langchain-core>=1.7.7",
+    "langchain-deepseek>=1.1.1",
+    "langgraph>=1.2.25",
+    "python-dotenv>=1.2.4",
+]

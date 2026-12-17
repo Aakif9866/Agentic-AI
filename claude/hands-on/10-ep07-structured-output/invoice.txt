@@ -1,0 +1,13 @@
+ACME Cloud Services Ltd.
+Invoice #INV-2026-0412
+Issued: 14 March 2026
+
+Bill to: Peace Labs
+
+  Compute hours (120 x $0.45) ........ $54.00
+  Storage 2TB ........................ $40.00
+  Support plan ....................... $25.00
+
+  Subtotal ........................... $119.00
+  Tax (18%) .......................... $21.42
+  TOTAL DUE .......................... $140.42 USD

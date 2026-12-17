@@ -117,6 +117,16 @@ export default function Home() {
         ))}
       </div>
 
+      {/* Claude companion */}
+      <Link href="/claude/" className="press card mt-20 flex flex-col gap-2 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <span>
+          <span className="text-sm font-bold uppercase tracking-wider text-accent">Companion · code only</span>
+          <span className="mt-1 block text-2xl font-bold tracking-tight">Claude code lab</span>
+          <span className="mt-1 block text-muted">Messages API, Agent SDK, Managed Agents, MCP and Claude Code, as runnable projects.</span>
+        </span>
+        <span className="text-accent">Open →</span>
+      </Link>
+
       {/* Method */}
       <section id="method" className="scroll-mt-16 pt-24">
         <div className="brand-rule" />

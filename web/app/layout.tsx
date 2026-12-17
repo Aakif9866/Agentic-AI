@@ -29,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Link>
             <div className="flex items-center gap-5 text-[14px] font-medium text-muted">
               <Link href="/#tracks" className="hover:text-accent">Modules</Link>
+              <Link href="/claude/" className="hover:text-accent">Claude</Link>
               <Link href="/#method" className="hidden hover:text-accent sm:inline">How to study</Link>
               <a href={REPO} className="hover:text-accent">GitHub</a>
             </div>

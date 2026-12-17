@@ -1,0 +1,55 @@
+date,merchant,category,amount
+2026-10-01,Salary - Acme Corp,Income,95000
+2026-10-02,Green Valley Apartments,Rent,-28000
+2026-10-02,Chennai Metro,Transport,-206
+2026-10-03,BigBasket,Groceries,-2517
+2026-10-04,Swiggy,Dining,-426
+2026-10-05,TNEB Electricity,Utilities,-2131
+2026-10-06,Airtel Fiber,Utilities,-999
+2026-10-07,Nilgiris,Groceries,-1097
+2026-10-08,Netflix,Subscriptions,-649
+2026-10-08,Spotify,Subscriptions,-119
+2026-10-08,YouTube Premium,Subscriptions,-149
+2026-10-08,ChatGPT Plus,Subscriptions,-1999
+2026-10-09,Starbucks,Dining,-1106
+2026-10-09,Uber,Transport,-143
+2026-10-11,BigBasket,Groceries,-3094
+2026-10-14,Swiggy,Dining,-742
+2026-10-15,BigBasket,Groceries,-2397
+2026-10-16,Chennai Metro,Transport,-486
+2026-10-18,Amazon,Shopping,-1881
+2026-10-19,Nilgiris,Groceries,-1137
+2026-10-19,Swiggy,Dining,-1378
+2026-10-22,Apollo Pharmacy,Health,-870
+2026-10-23,Nilgiris,Groceries,-1779
+2026-10-23,Uber,Transport,-306
+2026-10-24,Starbucks,Dining,-371
+2026-10-27,Decathlon,Shopping,"₹-2,150"
+2026-11-01,Salary - Acme Corp,Income,95000
+2026-11-02,Green Valley Apartments,Rent,-28000
+2026-11-02,Ola,Transport,-450
+2026-11-03,Reliance Fresh,Groceries,-2616
+2026-11-04,Swiggy,Dining,-1405
+2026-11-05,TNEB Electricity,Utilities,-1936
+2026-11-06,Airtel Fiber,Utilities,-999
+2026-11-07,BigBasket,Groceries,-3114
+2026-11-08,Netflix,Subscriptions,-649
+2026-11-08,Spotify,Subscriptions,-119
+2026-11-08,YouTube Premium,Subscriptions,-149
+2026-11-08,ChatGPT Plus,Subscriptions,-1999
+2026-11-09,Swiggy,Dining,-1517
+2026-11-09,Ola,Transport,-334
+2026-11-11,BigBasket,Groceries,-2163
+2026-11-12,  swiggy ,Dining,"-1,240"
+2026-11-14,Zomato,Dining,-1266
+2026-11-15,Nilgiris,Groceries,-1640
+2026-11-16,Uber,Transport,-329
+2026-11-18,Amazon,Shopping,-5802
+2026-11-19,BigBasket,Groceries,-1669
+2026-11-19,Starbucks,Dining,-893
+2026-11-19,Amazon,,"-3,499"
+2026-11-22,Apollo Pharmacy,Health,-806
+2026-11-23,Reliance Fresh,Groceries,-1299
+2026-11-23,Uber,Transport,-387
+2026-11-24,Starbucks,Dining,-1449
+2026-11-25,Refund - Amazon,Shopping,"1,200"
